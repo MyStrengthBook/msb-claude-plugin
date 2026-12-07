@@ -32,4 +32,6 @@ Add MyStrengthBook from the plugin directory on claude.ai, then connect it and s
 - ChatGPT desktop app: Plugins > Add > Upload plugin archive, and pick the zip. ChatGPT runs a
   plugin's connector in its desktop app only; on chatgpt.com, add the connector by URL as https://mcp.mystrengthbook.com/ shows.
 
-Upgrading from the old `msb-coach` plugin: remove it first (claude.ai or Desktop > Customize > Plugins, or `claude plugin uninstall msb-coach`), otherwise the skills appear twice.
+To sign the plugin out or switch MSB account, use https://mcp.mystrengthbook.com/connections; removing the plugin may not sign it out.
+
+Upgrading from the old `msb` or `msb-coach` plugin: remove it first (claude.ai or Desktop > Customize > Plugins, or `claude plugin uninstall msb` and `claude plugin uninstall msb-coach`), otherwise the skills appear twice.

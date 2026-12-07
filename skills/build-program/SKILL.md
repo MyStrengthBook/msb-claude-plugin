@@ -46,7 +46,8 @@ Steps:
    add placeholder workouts), program.loadUnit set to the unit the loads are given in ("lb" for
    pounds; never convert loads yourself), competition lifts as primary-only, variations and assistant
    movements with exact library names, supersets with supersetWithNext, reps as whole numbers or range
-   strings ("8-10") or "AMRAP", RPE 5-10. Prefer a percentRepMax on competition lifts, as a % of the
+   strings ("8-10") or "AMRAP", RPE 5-10 as a number or a range string ("7-8"). Prefer a percentRepMax
+   (a number or a range string, "70-75") on competition lifts, as a % of the
    client's stored 1RM from prs.oneRepMaxes (a listed movement's own kg, else its lift's; the load next to
    a % is that max × the %, in the client's units), never of an e1RM; fixed loads only when I gave them.
    A lift missing from liftsKg or a movement with kg null has no stored max: a % on it comes out 0 on the
