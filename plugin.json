@@ -42,9 +42,7 @@
           "Which clients run out of programming soon?",
           "Brief me on a client before I reply to their check-in."
         ],
-        "brandColor": "#5bc500",
-        "composerIcon": "./assets/msb.png",
-        "logo": "./assets/msb.png"
+        "brandColor": "#5bc500"
       },
       "review": {
         "test_cases": {
