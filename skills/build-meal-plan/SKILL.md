@@ -1,6 +1,6 @@
 ---
 name: build-meal-plan
-description: "Builds a meal plan for the coach, or converts one they share, into MSB's meal plan JSON from their own foods, meals and recipes: asks for the plan mode, calories, macros, days and weeks, reads the msb://meal-plan-rules resource and the coach's meal library, previews it with msb_preview_meal_plan with each day's totals against the targets, and saves it with msb_create_meal_plan as a meal plan template only on the coach's go."
+description: "Builds a meal plan for the coach, or converts one they share, into MSB's meal plan JSON from their own foods, meals and recipes: asks for the plan mode, calories, macros, days and weeks, reads MSB's meal plan rules and the coach's meal library, previews it with msb_preview_meal_plan with each day's totals against the targets, and saves it with msb_create_meal_plan as a meal plan template only on the coach's go."
 ---
 `<plan_mode>` below is what the coach gave for it when invoking this skill or in their message, otherwise "not given: ask the coach".
 `<calories>` below is what the coach gave for it when invoking this skill or in their message, otherwise "not given: ask the coach".
@@ -22,8 +22,7 @@ If msb_preview_meal_plan is not among your tools, this MSB connection can only r
 reconnect MSB and allow program drafts, and stop.
 
 Steps:
-1. Read the meal plan rules FIRST: call msb_get_my_profile with include_meal_plan_rules=true (the same
-   text as the msb://meal-plan-rules resource). Self-check every JSON you write against them.
+1. Read the meal plan rules FIRST: call msb_get_my_profile with include_meal_plan_rules=true. Self-check every JSON you write against them.
 2. If the plan mode, calories, macros, days or weeks were not given above (or by the source), ASK ME
    for all of them in one message before building anything. A simplified template is one day of
    eating; for several days, ask whether I want one simplified template per day or a detailed plan.
@@ -44,5 +43,5 @@ Steps:
    worth checking, and what was not imported and what you assumed. When I pick one of a new food's
    suggestions instead, preview again with choices set to it. Then ask for my go.
 8. Only when I say go: call msb_create_meal_plan with only the preview_id from the preview I
-   approved. Report the link, and remind me the template is not assigned to any client until I do
-   it in MSB.
+   approved. Report the MSB page the result points to, and remind me the template is not assigned to
+   any client until I do it in MSB.

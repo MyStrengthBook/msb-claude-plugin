@@ -1,6 +1,6 @@
 ---
 name: build-program
-description: "Builds the next training program for one client from their own MSB data (training, check-ins in full text, PRs, plan and the lens when present): reads the msb://import-rules resource and the coach's library, previews the import JSON with msb_preview_program, shows the coach the summary and every new library movement, and saves it with msb_create_program as an invisible draft only on the coach's go."
+description: "Builds the next training program for one client from their own MSB data (training, check-ins in full text, PRs, plan and the lens when present): reads MSB's import rules and the coach's library, previews the import JSON with msb_preview_program, shows the coach the summary and every new library movement, and saves it with msb_create_program as an invisible draft only on the coach's go."
 ---
 `<client>` below is the client the coach named when invoking this skill or in their message; `<goal>` is any further text they gave after the client name, otherwise "not given: ask the coach for the goal before building anything"; `<methodology>` is any further text they gave after the client name, otherwise "not given: ask the coach which methodology to follow; their own approach wins over any default"; `<weeks>` is any further text they gave after the client name, otherwise "not given: ask the coach how many weeks this program should run"; `<days_per_week>` is any further text they gave after the client name, otherwise "not given: ask the coach how many sessions per week"; `<constraints>` is any further text they gave after the client name, otherwise "none given: ask the coach about injuries, equipment and time limits before building".
 If no client is named, ask which client before calling any tool.
@@ -17,8 +17,7 @@ If msb_preview_program is not among your tools, this MSB connection can only rea
 reconnect MSB and allow program drafts, and stop.
 
 Steps:
-1. Read the import rules FIRST: call msb_get_my_profile with include_import_rules=true (the same
-   text as the msb://import-rules resource). They are the exact format msb_preview_program accepts;
+1. Read the import rules FIRST: call msb_get_my_profile with include_import_rules=true. They are the exact format msb_preview_program accepts;
    self-check every JSON you write against them before calling the tool.
 2. Call msb_list_clients with include_inactive=true to get <client>'s id, status and units.
 3. Read the evidence: msb_get_client_data with dataset=training, detail=blocks and from set to the date
@@ -68,7 +67,7 @@ Steps:
 9. Only when I say go: call msb_create_program with only the preview_id from the preview I approved,
    so the exact previewed program is created (or its blocks added to that program) and nothing else is
    sent. If I ask for changes instead, fix the JSON and preview again; only the new preview_id may be
-   created. Report the cycleId and the link, and remind me that <client> cannot see the draft until
-   I open it in MSB, review it and push it to their calendar myself.
+   created. Report the cycleId and the MSB page the result points to, and remind me that <client>
+   cannot see the draft until I open it in MSB, review it and push it to their calendar myself.
 
 Loads from the connector are kilograms as MSB stores them; client.units is the client's display preference. When you quote a load, e1RM, volume or body weight you read from the connector, give kg for a metric client; for an imperial client, give every load, e1RM, volume and body weight in lb (kg × 2.20426, to one decimal at most) with the kg figure in brackets. Nothing is ever sent to the client: the program lands as an invisible draft I control.

@@ -1,6 +1,6 @@
 ---
 name: convert-program
-description: "Converts a training program the coach shares (xlsx, csv, PDF, docs or pasted text) into MSB's import JSON using the msb://import-rules resource and the coach's own exercise library, previews it with msb_preview_program, and saves it with msb_create_program as an invisible draft (client or template) only on the coach's go."
+description: "Converts a training program the coach shares (xlsx, csv, PDF, docs or pasted text) into MSB's import JSON using MSB's import rules and the coach's own exercise library, previews it with msb_preview_program, and saves it with msb_create_program as an invisible draft (client or template) only on the coach's go."
 ---
 `<file>` below is the program the coach shared when invoking this skill or in their message: an attached xlsx, csv, PDF or doc, or program text they pasted. If they shared nothing, ask for the program before calling any tool.
 `<client>` is the client they named for it, exactly as msb_list_clients shows them, otherwise "no client: save it as a coach template".
@@ -12,8 +12,7 @@ If msb_preview_program is not among your tools, this MSB connection can only rea
 reconnect MSB and allow program drafts, and stop.
 
 Steps:
-1. Read the import rules FIRST: call msb_get_my_profile with include_import_rules=true (the same
-   text as the msb://import-rules resource): the format (structure, exercise and sets rules), the
+1. Read the import rules FIRST: call msb_get_my_profile with include_import_rules=true: the format (structure, exercise and sets rules), the
    workout-notes and athlete's-choice conventions and the Excel date trap. Self-check every JSON you
    write against them before calling the tool.
 2. Read <file> completely, whatever its form: xlsx, csv, PDF, docs or pasted text. In a
@@ -67,5 +66,5 @@ Steps:
 7. Only when I say go: call msb_create_program with only the preview_id from the preview I approved,
    so the exact previewed program is created (or its blocks added to that program) and nothing else is
    sent. If I ask for changes instead, fix the JSON and preview again; only the new preview_id may be
-   created. Report the cycleId and the link, and remind me the draft is invisible to the client until
-   I open it in MSB, review it and push it to their calendar myself.
+   created. Report the cycleId and the MSB page the result points to, and remind me the draft is
+   invisible to the client until I open it in MSB, review it and push it to their calendar myself.
