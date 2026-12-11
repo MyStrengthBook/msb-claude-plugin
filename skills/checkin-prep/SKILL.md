@@ -46,7 +46,7 @@ Steps:
      comma is missing, as in 'Not great elbow pain again'), also quoted verbatim, and say which marks are
      yours. Question titles are never scanned and a pick or a scale never carries a mark, so a 'Yes' or
      'Left knee, a bit' to a pain question has none: read those answers too.
-   - What changed since the previous check-in, headed with sinceLastCheckin.previous.date, from
+   - What changed since the previous check-in, headed with sinceLastCheckin.previous["date"], from
      checkins.sinceLastCheckin only. Each entry of changed by its kind: number as previous → latest with
      its delta and unit, and for a scale its scale.low and scale.high labels; choice as previous → latest
      as given; other by its question alone, because one of its answers is an object (photos, measurements,
@@ -54,7 +54,7 @@ Steps:
      changed; the latest check-in's words are in the section above. Then addedQuestions and removedQuestions,
      unchangedAnswers in one line, and painIn, the questions whose latest answer carries painMentions: for each,
      say whether the same question's answer on the previous date (in checkins.questionnaires) carried
-     painMentions too. Then between, from between.from to between.to: training.loggedSessions of
+     painMentions too. Then between, from between.from to between["to"]: training.loggedSessions of
      prescribedSessions, adherencePct and lastLoggedDate; bodyWeightKg; readiness per subscale and
      sessionRpe, each avg with its n. When sinceLastCheckin.truncated is set, say a list was cut.
    - 2 to 4 points I may want to address, each tied to a quote or a number above, phrased as topics or

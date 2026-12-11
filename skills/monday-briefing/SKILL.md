@@ -33,7 +33,7 @@ Steps:
 3. Then four short lines; in each, give more than five clients as the count with five names from the top of triage.order, then "and N more" (e.g. No programming (24): A, B, C, D, E and 19 more), never the whole list, except Programming ends soon, which names every client:
    - On track: triage.counts.onTrack, the active clients with no reason fired, adherencePct 80% or more
      and more than 7 days of programming left. Give their names, adherencePct and currentProgram.
-   - Watch: triage.counts.watch, the other active clients with workout fields read and no reason fired:
+   - Watch: triage.counts["watch"], the other active clients with workout fields read and no reason fired:
      neither urgent nor on track. Give their names and adherencePct; for a client whose adherencePct is
      null say "nothing planned in the window", never a percentage.
    - Not assessed: triage.counts.notAssessed, the active clients with no workout fields (activity null or

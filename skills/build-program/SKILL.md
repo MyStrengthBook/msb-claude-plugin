@@ -56,7 +56,7 @@ Steps:
    ask me first), otherwise athleteId set to <client>'s id. A preview writes nothing. If errors
    come back, read every one, fix the JSON and preview again. Never hide or shorten an error.
 8. Show me the preview in full: the program name and description (when the result carries
-   appendedTo, the program the blocks go to instead: appendedTo.name, whether it is my template or
+   appendedTo, the program the blocks go to instead: appendedTo["name"], whether it is my template or
    <client>'s draft, and its existing block count, since it keeps its own name and description),
    each block with its weeks and sessions per week, exercise counts and sets (from setCounts,
    never a count of your own), supersets, EVERY new library movement (libraryAdditions) and every

@@ -55,7 +55,7 @@ Steps:
    Never hide or shorten an error. Then compare every session in setCounts with your count from
    <file>: a session that differs lost or gained sets in the JSON, so fix it and preview again.
 6. Show me the preview in full: the program name and description (when the result carries
-   appendedTo, the program the blocks go to instead: appendedTo.name, whether it is my template or a
+   appendedTo, the program the blocks go to instead: appendedTo["name"], whether it is my template or a
    client's draft, and its existing block count, since it keeps its own name and description), each
    block with its weeks and sessions per week, exercise counts and sets (from setCounts, never a
    count of your own), supersets, EVERY new library movement (libraryAdditions), every library fill

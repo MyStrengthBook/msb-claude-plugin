@@ -39,13 +39,13 @@ Steps:
    - A weeks-by-lift table: one row per Monday of liftTrends.weeks, oldest first, the last one labelled
      'so far' when liftTrends.currentWeekPartial is true; one column per row of liftTrends.lifts with
      loggedWeeks of 1 or more, in their order, headed by its name; in each cell that week's value from the
-     row's e1rmKg, or a dash when it is null. Put a flat_stretch row's cells from stretch.from to stretch.to
+     row's e1rmKg, or a dash when it is null. Put a flat_stretch row's cells from stretch.from to stretch["to"]
      in bold. Under the table, one legend line (weekly best e1RM in the client's units; a dash: no set that week, or a week
      listed in ignored; bold: the flat stretch), then the not_logged rows by name in one line.
    - Each flat_stretch row, the longest stretch.weeks first: no new best for weeksSinceBest weeks since
      stretch.bestKg in the week of stretch.from, stretch.lowKg to stretch.highKg since, stretch.endKg and
      stretch.endVsBestPct. When stretch.atWindowStart is set, write 'since at least' that week, because the
-     stretch may have begun before the window, and give bestE1rm.kg and bestE1rm.date of the prs.lifts entry
+     stretch may have begun before the window, and give bestE1rm["kg"] and bestE1rm["date"] of the prs.lifts entry
      whose name equals the row's key (for a variation row, its key with a space for the colon, such as squat
      Pause Squat), or say no PR row has that name. Then the evidence for the stretch's weeks: from training,
      matched by ISO week, loggedSessions of prescribedSessions, adherencePct and avgRpeDelta, summary.rpe, and
@@ -75,7 +75,7 @@ not always the Monday: match it to liftTrends.weeks by ISO week. MSB's e1RM PR c
 on logged sets and needs 3 training days under that exact name, while the weekly series also estimates sets
 with no stored e1RM, so the two can differ: say so once when you compare them.
 Write the table in Markdown. Draw a chart or other visual only when I ask for one, from the same e1rmKg
-values, with each flat stretch marked from stretch.from to stretch.to and a line at stretch.bestKg.
+values, with each flat stretch marked from stretch.from to stretch["to"] and a line at stretch.bestKg.
 Report measurements, not verdicts: facts and, per flat lift, at most two questions I might ask the client,
 each tied to a number or a quote above; never options or a plan for what to change. What to change is my
 call.

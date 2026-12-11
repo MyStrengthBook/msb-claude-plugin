@@ -14,11 +14,11 @@ Steps:
    last 7 days and the 21 days before them both fall inside it.
 3. Report, in this order:
    - Header: <client>'s name and status, and the two windows, trends.recentWindow and
-     trends.baselineWindow, each from and to (range.from and range.to when metrics.trends is absent).
+     trends.baselineWindow, each from and to (range.from and range["to"] when metrics.trends is absent).
    - A table with one row per signal, in this order: HRV (hrvMs, ms), resting heart rate (restingHeartRate,
      bpm), sleep (sleepHours, hours), the readiness subscales sore, stress, energy, mood and sleepQuality (under
      trends.readiness), then body weight (bodyWeightKg, kg). Columns: recent.days and recent.avg,
-     baseline.days and baseline.avg, baseline.sd when present, change.delta, and change.pct when present.
+     baseline.days and baseline.avg, baseline["sd"] when present, change["delta"], and change.pct when present.
    - Body weight slope: bodyWeightSlope.kgPerWeek kg a week over bodyWeightSlope.weighIns weigh-ins, from its
      from date to its to date. When bodyWeightSlope is absent, say the weigh-ins were too few or too close
      together for one (it needs 6 weigh-ins over at least 14 days).
@@ -33,13 +33,13 @@ plus changePct when present except on readiness, over the whole 28 days (at week
 and the points carry ISO week labels). A signal missing from metrics.trends has no reading in the 28 days, and
 metrics.trends is absent when none has one: write "no data" in that row. meta.coverage counts the days with any
 metric, steps and water included, so it can be high with none of these signals: their days are recent.days and
-baseline.days. baseline.sd is given only when the baseline has 7 days or more: it is the spread of the baseline
-days, so set change.delta beside it and never turn the two into a score.
+baseline.days. baseline["sd"] is given only when the baseline has 7 days or more: it is the spread of the baseline
+days, so set change["delta"] beside it and never turn the two into a score.
 
 MSB's daily readiness runs 1 to 5 on every subscale and 5 is the best answer: sore 5 = not sore, stress 5 = not
 stressed, energy 5 = very high energy, mood 5 = very happy, sleepQuality 5 = slept very well. MSB does not enforce
 the scale, so an average above 5 is the data as stored: quote it and say it is off the scale. A readiness
-change has no pct: give change.delta in points and say which way it moved in those words. Readiness
+change has no pct: give change["delta"] in points and say which way it moved in those words. Readiness
 sleepQuality is how the client rated their night and sleepHours how long they slept: keep the two apart.
 
 MSB does not tell the connector which device measured HRV or resting heart rate, and devices measure HRV
